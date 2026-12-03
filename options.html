@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Text4MegaBrain · Configurações</title><link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <main>
+    <header><img class="badge" src="icons/icon-128.png" width="72" height="72" alt=""><div><h1>Text4MegaBrain</h1><p>Seu texto, com mais clareza.</p></div></header>
+    <form id="settings">
+      <h2>Configurações da IA</h2>
+      <label for="provider">Provedor de IA</label>
+      <select id="provider"><option value="deepseek">DeepSeek</option><option value="claude">Claude (Anthropic)</option></select>
+      <div id="deepseekSettings">
+      <label for="apiKey">Chave de API da DeepSeek</label>
+      <div class="key-row"><input id="apiKey" type="password" autocomplete="off" placeholder="sk-…"><button id="toggleKey" type="button">Mostrar</button></div>
+      <small>Obtenha sua chave em <a href="https://platform.deepseek.com/api_keys" target="_blank" rel="noreferrer">DeepSeek Platform</a>. A chave é salva localmente neste perfil do Chrome.</small>
+      <label for="model">Modelo</label>
+      <select id="model"><option value="deepseek-flash">DeepSeek Flash</option><option value="deepseek-v4-pro">DeepSeek V4 Pro</option></select>
+      </div>
+      <div id="claudeSettings" hidden>
+        <label for="claudeApiKey">Chave de API do Claude</label>
+        <div class="key-row"><input id="claudeApiKey" type="password" autocomplete="off" placeholder="Chave da API Anthropic"><button id="toggleClaudeKey" type="button">Mostrar</button></div>
+        <small>Obtenha sua chave no <a href="https://platform.claude.com/" target="_blank" rel="noreferrer">Claude Console</a>. Ela é salva localmente neste perfil do Chrome.</small>
+        <label for="claudeModel">Modelo do Claude</label>
+        <input id="claudeModel" type="text" list="claudeModels" spellcheck="false" placeholder="claude-haiku-5-5">
+        <datalist id="claudeModels"><option value="claude-haiku-5-5">Claude Haiku 5.5</option><option value="claude-sonnet-5-5">Claude Sonnet 5.5</option><option value="claude-opus-5-5">Claude Opus 5.5</option></datalist>
+        <small>Escolha uma sugestão ou informe o ID de um modelo disponível na sua conta. O raciocínio segue o padrão do modelo.</small>
+        <label for="claudeWorkspace">ID do workspace do Claude (opcional)</label>
+        <input id="claudeWorkspace" type="text" placeholder="wrkspc_…" spellcheck="false">
+        <small>Preencha se sua chave exigir a seleção de um workspace.</small>
+      </div>
+      <label for="prompt">Pré-prompt para melhorar o texto</label>
+      <textarea id="prompt" rows="7" required maxlength="12000"></textarea>
+      <small>Estas instruções serão enviadas como mensagem de sistema. O conteúdo do campo será enviado como mensagem do usuário.</small>
+      <div id="deepseekThinking">
+      <label class="check"><input id="thinking" type="checkbox"> Ativar raciocínio (pode aumentar o tempo e o custo)</label>
+      <label for="reasoningEffort">Esforço de raciocínio</label>
+      <select id="reasoningEffort"><option value="high">Alto</option><option value="max">Máximo</option></select>
+      </div>
+      <h2 style="margin-top:30px">Posição do botão Melhorar</h2>
+      <label for="buttonVertical">Posição vertical</label>
+      <select id="buttonVertical"><option value="top">Em cima da caixa de texto</option><option value="bottom">Embaixo da caixa de texto</option></select>
+      <label for="buttonAlignment">Alinhamento horizontal</label>
+      <select id="buttonAlignment"><option value="left">Esquerda</option><option value="center">Centro</option><option value="right">Direita</option></select>
+      <small>Depois de salvar, clique novamente no campo de texto para atualizar a posição. Perto das bordas da janela, o botão se ajusta para continuar visível.</small>
+      <h2 style="margin-top:30px">Exclusões</h2>
+      <label for="excludedPorts">Portas onde o botão não deve aparecer</label>
+      <input id="excludedPorts" type="text" placeholder="Ex.: 3000, 8080, 8443" aria-describedby="excludedPortsHelp">
+      <small id="excludedPortsHelp">Separe as portas por vírgula, espaço ou ponto e vírgula. A exclusão vale para qualquer site nessas portas. Deixe vazio para não excluir nenhuma. As portas 80 e 443 também incluem sites HTTP e HTTPS sem porta explícita. Depois de salvar, volte à página ou clique no campo para atualizar.</small>
+      <label for="excludedDomains">Domínios onde o botão não deve aparecer</label>
+      <textarea id="excludedDomains" rows="4" placeholder="*.exemplo.com&#10;app-*.empresa.com&#10;localhost" aria-describedby="excludedDomainsHelp" spellcheck="false"></textarea>
+      <small id="excludedDomainsHelp">Separe por linha, vírgula, espaço ou ponto e vírgula. Use apenas o domínio, sem https://, porta ou caminho. O asterisco (*) representa qualquer sequência: *.exemplo.com inclui exemplo.com e todos os subdomínios; exemplo.com sozinho exclui apenas esse domínio. As regras valem em qualquer porta e também ocultam o botão nos frames da página excluída. Deixe vazio para não excluir domínios.</small>
+      <label for="minimizedDomains">Sites onde aparecer somente os olhos</label>
+      <textarea id="minimizedDomains" rows="4" placeholder="exemplo.com" spellcheck="false" aria-describedby="minimizedDomainsHelp"></textarea>
+      <small id="minimizedDomainsHelp">Clique nos olhos do botão para adicionar o domínio atual automaticamente. Clique novamente para restaurar o botão e remover a regra correspondente. Você também pode editar esta lista, com as mesmas regras de wildcard dos domínios excluídos. As exclusões têm prioridade sobre o modo minimizado.</small>
+      <div class="actions"><button type="submit" class="primary">Salvar configurações</button><button id="resetPrompt" type="button">Restaurar prompt</button></div>
+      <p id="status" role="status" aria-live="polite"></p>
+    </form>
+    <section><h2>Como usar</h2><p>Abra ou recarregue uma página, clique em um campo de texto e selecione <strong>✦ Melhorar</strong>. Revise a sugestão e clique em <strong>Aplicar texto</strong>.</p><p>Somente o texto do campo escolhido é enviado ao provedor de IA selecionado, após clicar no botão. As chamadas usam seu saldo da API. Campos de senha não são acessados.</p><p>Não funciona em páginas internas do Chrome, na Chrome Web Store ou em alguns editores personalizados. Para arquivos locais, habilite o acesso a URLs de arquivo nos detalhes da extensão.</p></section>
+  </main><script type="module" src="options.js"></script>
+</body></html>

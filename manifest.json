@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "Text4MegaBrain — Melhore com IA",
+  "version": "1.8.0",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "description": "Melhore textos com DeepSeek ou Claude diretamente nos campos das páginas.",
+  "permissions": ["storage"],
+  "host_permissions": ["https://api.deepseek.com/*", "https://api.anthropic.com/*"],
+  "background": { "service_worker": "background.js", "type": "module" },
+  "options_page": "options.html",
+  "action": {
+    "default_title": "Configurar Text4MegaBrain",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
+  },
+  "content_scripts": [{ "matches": ["<all_urls>"], "js": ["content.js"], "all_frames": true }]
+}
